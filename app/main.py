@@ -11,6 +11,7 @@ from app.api.routes.health import router as health_router
 from app.core.config import Settings, get_settings
 from app.core.logging import configure_logging, get_logger
 from app.core.middleware import RequestIdMiddleware
+from app.infrastructure.resources import create_resources
 
 logger = get_logger(__name__)
 
@@ -23,13 +24,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-        app.state.ready = True
-        logger.info("application_started", extra={"app_env": resolved_settings.app_env})
-        try:
-            yield
-        finally:
-            app.state.ready = False
-            logger.info("application_stopped")
+        async with create_resources(resolved_settings) as resources:
+            app.state.resources = resources
+            app.state.ready = True
+            logger.info("application_started", extra={"app_env": resolved_settings.app_env})
+            try:
+                yield
+            finally:
+                app.state.ready = False
+                app.state.resources = None
+                logger.info("application_stopped")
 
     app = FastAPI(
         title=resolved_settings.app_name,
@@ -40,6 +44,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.settings = resolved_settings
     app.state.ready = False
+    app.state.resources = None
     app.add_middleware(RequestIdMiddleware)
     app.include_router(health_router)
     return app
