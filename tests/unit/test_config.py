@@ -1,0 +1,33 @@
+"""Configuration unit tests."""
+
+import pytest
+from pydantic import ValidationError
+
+from app.core.config import Settings
+
+
+def test_settings_normalize_api_prefix() -> None:
+    settings = Settings.model_validate({"app_env": "test", "app_api_prefix": "/api/v1/"})
+
+    assert settings.app_api_prefix == "/api/v1"
+    assert settings.docs_enabled is True
+
+
+def test_settings_hide_secrets_from_repr() -> None:
+    settings = Settings.model_validate(
+        {"model_api_key": "model-secret", "langsmith_api_key": "langsmith-secret"}
+    )
+
+    rendered = repr(settings)
+    assert "model-secret" not in rendered
+    assert "langsmith-secret" not in rendered
+
+
+def test_settings_reject_invalid_port() -> None:
+    with pytest.raises(ValidationError):
+        Settings.model_validate({"app_port": 70000})
+
+
+def test_settings_reject_prefix_without_leading_slash() -> None:
+    with pytest.raises(ValidationError):
+        Settings.model_validate({"app_api_prefix": "api/v1"})

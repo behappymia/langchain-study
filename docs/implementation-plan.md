@@ -9,7 +9,7 @@
 | 部分 | 目标 | 状态 |
 | --- | --- | --- |
 | 01. 产品与技术设计 | 明确范围、架构和验收标准 | 已完成 |
-| 02. 工程基础 | 建立可运行、可测试的 Python 工程 | 未开始 |
+| 02. 工程基础 | 建立可运行、可测试的 Python 工程 | 已完成 |
 | 03. 数据与存储 | 建立 SQLite、文件存储和 Chroma | 未开始 |
 | 04. 文档摄取 | 完成上传、解析、切分和索引 | 未开始 |
 | 05. 检索与引用 | 建立可过滤检索和可信引用 | 未开始 |
@@ -21,7 +21,7 @@
 | 11. 安全与可靠性 | 完成输入防护、恢复和错误处理 | 未开始 |
 | 12. 交付与文档 | 提供完整启动、配置和演示材料 | 未开始 |
 
-当前有 1/12 个一级部分完成了“实现、复盘、提交、推送”完整闭环。一级部分只有在其必需任务全部通过验收并推送到 GitHub 后才标记完成。
+当前有 2/12 个一级部分完成了“实现、复盘、提交、推送”完整闭环。一级部分只有在其必需任务全部通过验收并推送到 GitHub 后才标记完成。
 
 ## 2. 推荐实施顺序
 
@@ -79,27 +79,27 @@ LangSmith + 测试评测
 
 目标：创建统一、可重复运行的 Python 3.12 工程。
 
-- [ ] 创建 `pyproject.toml`
-- [ ] 声明 Python `>=3.12,<3.13`
-- [ ] 添加 LangChain 1.x、LangGraph、FastAPI、Chroma、Streamlit、pytest、LangSmith 依赖
-- [ ] 生成并提交依赖锁文件
-- [ ] 创建 `app/`、`ui/`、`tests/`、`evals/` 基础目录
-- [ ] 创建 `.gitignore`
-- [ ] 创建 `.env.example`
-- [ ] 实现 Pydantic Settings 配置模块
-- [ ] 实现结构化日志和统一请求 ID
-- [ ] 实现 FastAPI 应用工厂
-- [ ] 实现 `/health/live` 和 `/health/ready`
-- [ ] 配置 pytest 基础设施与测试标记
-- [ ] 配置代码格式、静态检查和类型检查命令
+- [x] 创建 `pyproject.toml`
+- [x] 声明 Python `>=3.12,<3.13`
+- [x] 添加 LangChain 1.x、LangGraph、FastAPI、Chroma、Streamlit、pytest、LangSmith 依赖
+- [x] 生成并提交依赖锁文件
+- [x] 创建 `app/`、`ui/`、`tests/`、`evals/` 基础目录
+- [x] 创建 `.gitignore`
+- [x] 创建 `.env.example`
+- [x] 实现 Pydantic Settings 配置模块
+- [x] 实现结构化日志和统一请求 ID
+- [x] 实现 FastAPI 应用工厂
+- [x] 实现 `/health/live` 和 `/health/ready`
+- [x] 配置 pytest 基础设施与测试标记
+- [x] 配置代码格式、静态检查和类型检查命令
 
 验收条件：
 
-- [ ] 新环境可安装依赖
-- [ ] FastAPI 能正常启动
-- [ ] 健康检查返回成功
-- [ ] `pytest` 能运行并至少通过一个 smoke test
-- [ ] 仓库中不存在真实 API Key 和本地数据文件
+- [x] 新环境可安装依赖
+- [x] FastAPI 能正常启动
+- [x] 健康检查返回成功
+- [x] `pytest` 能运行并至少通过一个 smoke test
+- [x] 仓库中不存在真实 API Key 和本地数据文件
 
 ## 03. 数据与存储
 
