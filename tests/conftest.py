@@ -16,6 +16,8 @@ def test_settings(tmp_path: Path) -> Settings:
         {
             "app_env": "test",
             "app_data_dir": tmp_path,
+            "app_database_path": tmp_path / "app.db",
+            "app_checkpoint_database_path": tmp_path / "checkpoints.db",
             "chroma_persist_directory": tmp_path / "chroma",
         }
     )

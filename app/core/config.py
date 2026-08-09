@@ -28,6 +28,8 @@ class Settings(BaseSettings):
     app_log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
     app_api_prefix: str = "/api/v1"
     app_data_dir: Path = Path("data")
+    app_database_path: Path = Path("data/app.db")
+    app_checkpoint_database_path: Path = Path("data/checkpoints.db")
     app_max_upload_mb: int = Field(default=20, ge=1, le=1024)
 
     model_provider: str = "openai"

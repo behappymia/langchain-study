@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 01. 产品与技术设计 | 明确范围、架构和验收标准 | 已完成 |
 | 02. 工程基础 | 建立可运行、可测试的 Python 工程 | 已完成 |
-| 03. 数据与存储 | 建立 SQLite、文件存储和 Chroma | 未开始 |
+| 03. 数据与存储 | 建立 SQLite、文件存储和 Chroma | 已完成 |
 | 04. 文档摄取 | 完成上传、解析、切分和索引 | 未开始 |
 | 05. 检索与引用 | 建立可过滤检索和可信引用 | 未开始 |
 | 06. LangGraph 问答 | 完成有状态 RAG 工作流 | 未开始 |
@@ -21,7 +21,7 @@
 | 11. 安全与可靠性 | 完成输入防护、恢复和错误处理 | 未开始 |
 | 12. 交付与文档 | 提供完整启动、配置和演示材料 | 未开始 |
 
-当前有 2/12 个一级部分完成了“实现、复盘、提交、推送”完整闭环。一级部分只有在其必需任务全部通过验收并推送到 GitHub 后才标记完成。
+当前有 3/12 个一级部分完成了“实现、复盘、提交、推送”完整闭环。一级部分只有在其必需任务全部通过验收并推送到 GitHub 后才标记完成。
 
 ## 2. 推荐实施顺序
 
@@ -105,26 +105,26 @@ LangSmith + 测试评测
 
 目标：建立文档、会话、消息、反馈和向量数据的持久化基础。
 
-- [ ] 创建 SQLite 连接与生命周期管理
-- [ ] 创建数据库初始化或迁移机制
-- [ ] 实现 `documents` 表和 repository
-- [ ] 实现 `conversations` 表和 repository
-- [ ] 实现 `messages` 表和 repository
-- [ ] 实现 `feedback` 表和 repository
-- [ ] 实现受控文件存储目录
-- [ ] 实现文件内容 SHA-256 去重
-- [ ] 初始化本地持久化 Chroma collection
-- [ ] 实现 Chroma vector store 适配器
-- [ ] 集成 LangGraph SQLite checkpointer
-- [ ] 实现应用关闭时的资源释放
+- [x] 创建 SQLite 连接与生命周期管理
+- [x] 创建数据库初始化或迁移机制
+- [x] 实现 `documents` 表和 repository
+- [x] 实现 `conversations` 表和 repository
+- [x] 实现 `messages` 表和 repository
+- [x] 实现 `feedback` 表和 repository
+- [x] 实现受控文件存储目录
+- [x] 实现文件内容 SHA-256 去重
+- [x] 初始化本地持久化 Chroma collection
+- [x] 实现 Chroma vector store 适配器
+- [x] 集成 LangGraph SQLite checkpointer
+- [x] 实现应用关闭时的资源释放
 
 验收条件：
 
-- [ ] 重启应用后业务数据仍然存在
-- [ ] 可以创建、查询、更新和删除测试文档记录
-- [ ] 可以写入、检索和删除测试向量
-- [ ] 相同 `thread_id` 可以恢复 LangGraph checkpoint
-- [ ] 测试使用临时目录，不污染正式 `data/`
+- [x] 重启应用后业务数据仍然存在
+- [x] 可以创建、查询、更新和删除测试文档记录
+- [x] 可以写入、检索和删除测试向量
+- [x] 相同 `thread_id` 可以恢复 LangGraph checkpoint
+- [x] 测试使用临时目录，不污染正式 `data/`
 
 ## 04. 文档摄取
 
@@ -366,8 +366,8 @@ LangSmith + 测试评测
 
 包含部分：02～03。
 
-- [ ] FastAPI、配置、日志和 pytest 骨架完成
-- [ ] SQLite、Chroma 和 checkpoint 可以持久化
+- [x] FastAPI、配置、日志和 pytest 骨架完成
+- [x] SQLite、Chroma 和 checkpoint 可以持久化
 
 ### M2：基础 RAG 可用
 
