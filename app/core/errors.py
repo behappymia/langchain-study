@@ -63,3 +63,15 @@ class DocumentIngestionError(ApplicationError):
         self.document_id = document_id
         self.reason = reason
         super().__init__(f"document ingestion failed for {document_id}: {reason}")
+
+
+class RetrievalError(ApplicationError):
+    """Raised when a retrieval request or stored chunk is invalid."""
+
+    code = "RETRIEVAL_ERROR"
+
+
+class CitationValidationError(ApplicationError):
+    """Raised when an answer cites sources outside its evidence bank."""
+
+    code = "CITATION_VALIDATION_ERROR"

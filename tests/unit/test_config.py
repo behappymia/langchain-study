@@ -41,3 +41,15 @@ def test_settings_reject_chunk_overlap_not_smaller_than_chunk_size() -> None:
                 "ingestion_chunk_overlap": 100,
             }
         )
+
+
+@pytest.mark.parametrize(
+    "values",
+    [
+        {"retrieval_fetch_k": 4, "retrieval_top_k": 5},
+        {"retrieval_top_k": 2, "retrieval_min_results": 3},
+    ],
+)
+def test_settings_reject_inconsistent_retrieval_limits(values: dict[str, int]) -> None:
+    with pytest.raises(ValidationError):
+        Settings.model_validate(values)

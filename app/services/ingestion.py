@@ -153,6 +153,7 @@ class IngestionService:
             }
             metadata.update(
                 {
+                    "chunk_id": chunk_id,
                     "document_id": document.id,
                     "file_name": document.name,
                     "chunk_index": chunk_index,

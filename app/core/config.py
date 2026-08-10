@@ -35,6 +35,12 @@ class Settings(BaseSettings):
     ingestion_chunk_overlap: int = Field(default=200, ge=0, le=5000)
     ingestion_embedding_batch_size: int = Field(default=32, ge=1, le=512)
     ingestion_max_pdf_pages: int = Field(default=300, ge=1, le=5000)
+    retrieval_fetch_k: int = Field(default=12, ge=1, le=100)
+    retrieval_top_k: int = Field(default=5, ge=1, le=50)
+    retrieval_min_results: int = Field(default=1, ge=1, le=50)
+    retrieval_duplicate_threshold: float = Field(default=0.92, ge=0, le=1)
+    retrieval_max_distance: float | None = Field(default=None, ge=0)
+    retrieval_citation_excerpt_chars: int = Field(default=400, ge=50, le=4000)
 
     model_provider: str = "openai"
     chat_model: str = ""
@@ -62,6 +68,14 @@ class Settings(BaseSettings):
     def validate_ingestion_chunking(self) -> Self:
         if self.ingestion_chunk_overlap >= self.ingestion_chunk_size:
             raise ValueError("INGESTION_CHUNK_OVERLAP must be smaller than INGESTION_CHUNK_SIZE")
+        return self
+
+    @model_validator(mode="after")
+    def validate_retrieval_limits(self) -> Self:
+        if self.retrieval_top_k > self.retrieval_fetch_k:
+            raise ValueError("RETRIEVAL_TOP_K cannot exceed RETRIEVAL_FETCH_K")
+        if self.retrieval_min_results > self.retrieval_top_k:
+            raise ValueError("RETRIEVAL_MIN_RESULTS cannot exceed RETRIEVAL_TOP_K")
         return self
 
     @property
