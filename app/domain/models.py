@@ -79,3 +79,68 @@ class ValidatedUpload:
     media_type: str
     content: bytes
     sha256: str
+
+
+@dataclass(frozen=True, slots=True)
+class RetrievedChunk:
+    chunk_id: str
+    content: str
+    document_id: str
+    file_name: str
+    chunk_index: int
+    content_sha256: str
+    distance: float | None
+    page: int | None = None
+    section: str | None = None
+    paragraph: int | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class EvidenceAssessment:
+    sufficient: bool
+    reason: str
+    result_count: int
+    best_distance: float | None
+
+
+@dataclass(frozen=True, slots=True)
+class RetrievalResult:
+    query: str
+    chunks: tuple[RetrievedChunk, ...]
+    assessment: EvidenceAssessment
+
+
+@dataclass(frozen=True, slots=True)
+class SourceReference:
+    source_id: str
+    chunk: RetrievedChunk
+
+
+@dataclass(frozen=True, slots=True)
+class EvidenceBank:
+    sources: tuple[SourceReference, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class AnswerDraft:
+    answer: str
+    citation_ids: tuple[str, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class Citation:
+    number: int
+    source_id: str
+    chunk_id: str
+    document_id: str
+    file_name: str
+    excerpt: str
+    page: int | None = None
+    section: str | None = None
+    paragraph: int | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class CitationValidationResult:
+    answer: str
+    citations: tuple[Citation, ...]
