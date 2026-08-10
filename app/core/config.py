@@ -2,9 +2,9 @@
 
 from functools import lru_cache
 from pathlib import Path
-from typing import Literal
+from typing import Literal, Self
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -31,6 +31,10 @@ class Settings(BaseSettings):
     app_database_path: Path = Path("data/app.db")
     app_checkpoint_database_path: Path = Path("data/checkpoints.db")
     app_max_upload_mb: int = Field(default=20, ge=1, le=1024)
+    ingestion_chunk_size: int = Field(default=1200, ge=100, le=10000)
+    ingestion_chunk_overlap: int = Field(default=200, ge=0, le=5000)
+    ingestion_embedding_batch_size: int = Field(default=32, ge=1, le=512)
+    ingestion_max_pdf_pages: int = Field(default=300, ge=1, le=5000)
 
     model_provider: str = "openai"
     chat_model: str = ""
@@ -53,6 +57,12 @@ class Settings(BaseSettings):
         if not normalized.startswith("/"):
             raise ValueError("APP_API_PREFIX must start with '/'")
         return normalized
+
+    @model_validator(mode="after")
+    def validate_ingestion_chunking(self) -> Self:
+        if self.ingestion_chunk_overlap >= self.ingestion_chunk_size:
+            raise ValueError("INGESTION_CHUNK_OVERLAP must be smaller than INGESTION_CHUNK_SIZE")
+        return self
 
     @property
     def log_level(self) -> str:
