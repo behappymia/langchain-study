@@ -31,3 +31,13 @@ def test_settings_reject_invalid_port() -> None:
 def test_settings_reject_prefix_without_leading_slash() -> None:
     with pytest.raises(ValidationError):
         Settings.model_validate({"app_api_prefix": "api/v1"})
+
+
+def test_settings_reject_chunk_overlap_not_smaller_than_chunk_size() -> None:
+    with pytest.raises(ValidationError, match="CHUNK_OVERLAP"):
+        Settings.model_validate(
+            {
+                "ingestion_chunk_size": 100,
+                "ingestion_chunk_overlap": 100,
+            }
+        )

@@ -71,3 +71,11 @@ class StoredFile:
     relative_path: str
     sha256: str
     size_bytes: int
+
+
+@dataclass(frozen=True, slots=True)
+class ValidatedUpload:
+    file_name: str
+    media_type: str
+    content: bytes
+    sha256: str
